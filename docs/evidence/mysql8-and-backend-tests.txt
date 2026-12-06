@@ -1,0 +1,19 @@
+== Lingkungan ==
+PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
+Laravel Framework 12.75.0
+
+== MySQL 8 (port 3307) ==
+version
+8.4.6
+domain_tables
+12
+area
+President University
+CONSTRAINT_NAME	CHECK_CLAUSE
+chk_review_ratings_score	(`score` between 1 and 5)
+
+== php artisan test pada MySQL 8 ==
+
+  Tests:    57 passed (175 assertions)
+  Duration: 11.36s
+

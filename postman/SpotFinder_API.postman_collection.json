@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "SpotFinder API v1",
+    "description": "Koleksi Postman untuk SpotFinder. Jalankan \"Login\" lebih dulu; token disimpan otomatis ke variabel koleksi `token`. Base URL default: http://127.0.0.1:8000/api/v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "place_slug", "value": "kopi-senja" },
+    { "key": "review_id", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth", "register"] },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Pengguna Baru\",\n  \"email\": \"baru@example.test\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"device_name\": \"postman\"\n}" }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.data && body.data.token) {",
+                  "    pm.collectionVariables.set('token', body.data.token);",
+                  "  }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"rani@example.test\",\n  \"password\": \"password123\",\n  \"device_name\": \"postman\"\n}" }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/auth/me", "host": ["{{base_url}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/auth/logout", "host": ["{{base_url}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Places",
+      "item": [
+        {
+          "name": "List places (search/filter/sort)",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": {
+              "raw": "{{base_url}}/places?q=kopi&sort=rating&page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["places"],
+              "query": [
+                { "key": "q", "value": "kopi" },
+                { "key": "category", "value": "cafe", "disabled": true },
+                { "key": "price_max", "value": "30000", "disabled": true },
+                { "key": "facilities[]", "value": "wifi", "disabled": true },
+                { "key": "sort", "value": "rating" },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Place detail",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/places/{{place_slug}}", "host": ["{{base_url}}"], "path": ["places", "{{place_slug}}"] }
+          }
+        },
+        {
+          "name": "Place reviews",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/places/{{place_slug}}/reviews?page=1", "host": ["{{base_url}}"], "path": ["places", "{{place_slug}}", "reviews"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Create review",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('review_id', pm.response.json().data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/places/{{place_slug}}/reviews", "host": ["{{base_url}}"], "path": ["places", "{{place_slug}}", "reviews"] },
+            "body": { "mode": "raw", "raw": "{\n  \"ratings\": { \"wifi\": 5, \"price\": 4, \"comfort\": 4 },\n  \"comment\": \"WiFi kencang dan harga masuk akal untuk mahasiswa.\",\n  \"pros\": [\"WiFi kencang\", \"Banyak colokan\"],\n  \"cons\": [\"Musik agak keras\"]\n}" }
+          }
+        },
+        {
+          "name": "Update review",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/reviews/{{review_id}}", "host": ["{{base_url}}"], "path": ["reviews", "{{review_id}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"ratings\": { \"wifi\": 4 },\n  \"comment\": \"WiFi sempat lambat saat saya datang sore.\",\n  \"pros\": [],\n  \"cons\": [\"WiFi lambat saat ramai\"]\n}" }
+          }
+        },
+        {
+          "name": "Delete review",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/reviews/{{review_id}}", "host": ["{{base_url}}"], "path": ["reviews", "{{review_id}}"] }
+          }
+        },
+        {
+          "name": "My reviews",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/me/reviews?page=1", "host": ["{{base_url}}"], "path": ["me", "reviews"] }
+          }
+        },
+        {
+          "name": "Report review",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/reviews/{{review_id}}/report", "host": ["{{base_url}}"], "path": ["reviews", "{{review_id}}", "report"] },
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"spam\",\n  \"details\": \"Promosi di kolom komentar\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "List favorites",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/favorites", "host": ["{{base_url}}"], "path": ["favorites"] }
+          }
+        },
+        {
+          "name": "Add favorite",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/favorites/{{place_slug}}", "host": ["{{base_url}}"], "path": ["favorites", "{{place_slug}}"] }
+          }
+        },
+        {
+          "name": "Remove favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/favorites/{{place_slug}}", "host": ["{{base_url}}"], "path": ["favorites", "{{place_slug}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meta",
+      "item": [
+        {
+          "name": "Categories",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/meta/categories", "host": ["{{base_url}}"], "path": ["meta", "categories"] }
+          }
+        },
+        {
+          "name": "Facilities",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/meta/facilities", "host": ["{{base_url}}"], "path": ["meta", "facilities"] }
+          }
+        },
+        {
+          "name": "Rating aspects",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{base_url}}/meta/aspects", "host": ["{{base_url}}"], "path": ["meta", "aspects"] }
+          }
+        }
+      ]
+    }
+  ]
+}

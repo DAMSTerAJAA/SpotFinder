@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.spotfinder.app.util.FormatterTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T22:13:13.243Z" hostname="EZEKIEL_FELICE" time="1.084">
+  <properties/>
+  <testcase name="ratingWithoutReviewsIsNotZero" classname="com.spotfinder.app.util.FormatterTest" time="0.047"/>
+  <testcase name="priceRangeReturnsNullWhenUnknown" classname="com.spotfinder.app.util.FormatterTest" time="0.012"/>
+  <testcase name="priceRangeFallsBackToSingleValue" classname="com.spotfinder.app.util.FormatterTest" time="0.632"/>
+  <testcase name="shortDateHandlesIsoWithTimezone" classname="com.spotfinder.app.util.FormatterTest" time="0.215"/>
+  <testcase name="ratingShowsTwoDecimalsAndCount" classname="com.spotfinder.app.util.FormatterTest" time="0.013"/>
+  <testcase name="priceRangeFormatsRupiah" classname="com.spotfinder.app.util.FormatterTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

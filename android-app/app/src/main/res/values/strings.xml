@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpotFinder</string>
+    <string name="app_label">MAD Final Project</string>
+    <string name="app_full_name">Mobile Application Development Final Project</string>
+    <string name="area_label">Area President University</string>
+    <string name="campus_name">President University</string>
+    <string name="tagline">Find your spot. Know before you go.</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_explore">Jelajahi</string>
+    <string name="nav_favorites">Favorit</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="loading">Memuat…</string>
+    <string name="retry">Coba lagi</string>
+    <string name="empty_places">Belum ada tempat yang cocok dengan filter ini.</string>
+    <string name="empty_reviews">Belum ada review untuk tempat ini.</string>
+    <string name="empty_favorites">Kamu belum menyimpan tempat favorit.</string>
+    <string name="error_generic">Terjadi kesalahan. Periksa koneksi lalu coba lagi.</string>
+    <string name="error_network">Tidak dapat terhubung ke server. Pastikan backend berjalan.</string>
+
+    <string name="no_rating">Belum ada rating</string>
+    <string name="rating_unavailable">Belum cukup penilaian</string>
+    <string name="price_unknown">Harga belum tersedia</string>
+
+    <string name="login">Masuk</string>
+    <string name="register">Buat akun</string>
+    <string name="logout">Keluar</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="name">Nama tampilan</string>
+    <string name="password_confirmation">Konfirmasi password</string>
+
+    <string name="search_hint">Cari nama tempat…</string>
+    <string name="write_review">Tulis review</string>
+    <string name="edit_review">Ubah review</string>
+    <string name="submit_review">Kirim review</string>
+    <string name="save_changes">Simpan perubahan</string>
+    <string name="favorite">Simpan</string>
+    <string name="unfavorite">Hapus dari favorit</string>
+</resources>

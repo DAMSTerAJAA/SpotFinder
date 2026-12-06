@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pilihan Spinner "waktu kunjungan" pada form review (Selection).
+         Indeks 0 = tidak dicatat; 1..4 dipetakan ke pagi/siang/sore/malam. -->
+    <string-array name="visit_time_labels">
+        <item>Tidak dicatat</item>
+        <item>Pagi</item>
+        <item>Siang</item>
+        <item>Sore</item>
+        <item>Malam</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-05T04:20:00" hostname="localhost">
+  <testsuite name="com.presidentuniversity.madfinal.AuthFlowTest" tests="1" failures="0" errors="0" skipped="0" time="29.571" timestamp="2026-12-05T04:20:00" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="loginThroughUiStoresSessionAndProfileShowsName" classname="com.presidentuniversity.madfinal.AuthFlowTest" time="29.571" />
+  </testsuite>
+  <testsuite name="com.presidentuniversity.madfinal.ReviewSubmitTest" tests="1" failures="0" errors="0" skipped="0" time="11.432" timestamp="2026-12-05T04:20:00" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="submitReviewThroughFormClosesTheForm" classname="com.presidentuniversity.madfinal.ReviewSubmitTest" time="11.432" />
+  </testsuite>
+</testsuites>

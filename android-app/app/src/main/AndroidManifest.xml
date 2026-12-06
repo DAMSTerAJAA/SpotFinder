@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17 (API 37) memblokir akses ke alamat jaringan lokal (10.0.2.2 emulator,
+         IP LAN mesin) kecuali aplikasi memegang izin ini. Diminta saat splash. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <application
+        android:name=".SpotFinderApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_label"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpotFinder"
+        android:usesCleartextTraffic="true">
+        <!-- usesCleartextTraffic hanya untuk pengembangan lokal (http://10.0.2.2).
+             Untuk produksi wajib HTTPS dan flag ini dihapus. -->
+
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SpotFinder.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.auth.LoginActivity" />
+        <activity android:name=".ui.auth.RegisterActivity" />
+        <activity android:name=".ui.main.MainActivity" />
+        <activity android:name=".ui.place.PlaceDetailActivity" />
+        <activity android:name=".ui.place.CategoryActivity" />
+        <activity android:name=".ui.review.ReviewListActivity" />
+        <activity android:name=".ui.review.ReviewFormActivity" />
+        <activity android:name=".ui.review.MyReviewsActivity" />
+    </application>
+
+</manifest>

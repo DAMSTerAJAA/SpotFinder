@@ -1,0 +1,38 @@
+# --- Laravel / backend ---
+backend/spotfinder-backend/vendor/
+backend/spotfinder-backend/node_modules/
+backend/spotfinder-backend/.env
+backend/spotfinder-backend/.env.backup
+backend/spotfinder-backend/.phpunit.result.cache
+backend/spotfinder-backend/public/hot
+backend/spotfinder-backend/public/storage
+backend/spotfinder-backend/storage/app/public/reviews/*
+backend/spotfinder-backend/storage/app/private/*
+backend/spotfinder-backend/storage/framework/cache/data/*
+backend/spotfinder-backend/storage/framework/sessions/*
+backend/spotfinder-backend/storage/framework/views/*
+backend/spotfinder-backend/storage/logs/*.log
+!backend/spotfinder-backend/storage/app/public/reviews/.gitignore
+
+# --- Android ---
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/captures/
+android-app/.idea/
+android-app/.externalNativeBuild/
+android-app/.cxx/
+*.apk
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Arsip lokal ---
+*.zip
+*.7z
