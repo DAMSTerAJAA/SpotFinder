@@ -281,8 +281,9 @@ perangkat dan dikirim eksplisit, sehingga backend tetap stateless untuk klien mo
 
 1. **Praktikal:** pengguna harus login (BR-02). Bila belum, aplikasi mengarahkan ke Login.
 2. **Pengguna:** menekan "Tulis review", menilai minimal **satu** aspek dengan bintang, menulis
-   komentar (opsional, ≥10 karakter bila diisi), menambah kelebihan/kekurangan (maks 5), dan
-   **memilih foto (opsional, maks 1 MB)**.
+   komentar (opsional, ≥10 karakter bila diisi), menambah kelebihan/kekurangan (maks 5),
+   memilih **waktu kunjungan** lewat Spinner (opsional), mencentang **"Saya akan datang lagi"**
+   bila bersedia kembali, dan **memilih foto (opsional, maks 1 MB)**.
 3. **Aplikasi — validasi lapis pertama:**
    - RatingBar hanya bisa ditekan karena memakai style interaktif (bukan `ratingBarStyleSmall`).
    - Foto dibaca lewat Photo Picker (`GetContent("image/*")`) — tidak perlu izin storage.
@@ -366,7 +367,7 @@ direktori untuk semua orang, dan butuh verifikasi (alamat, harga, fasilitas). Re
 | `facilities` | master fasilitas | N:M via `place_facilities` |
 | `place_facilities` | status fasilitas per tempat | — |
 | `rating_aspects` | 6 aspek rating | 1:N review_ratings |
-| `reviews` | review + status + soft delete + **foto** | N:1 user, N:1 place |
+| `reviews` | review + status + soft delete + **foto** + **waktu kunjungan & akan datang lagi** | N:1 user, N:1 place |
 | `review_ratings` | skor 1–5 per aspek per review | — |
 | `review_points` | kelebihan (`pro`) / kekurangan (`con`) | — |
 | `favorites` | favorit pengguna | unik (user, place) |
@@ -389,6 +390,8 @@ direktori untuk semua orang, dan butuh verifikasi (alamat, harga, fasilitas). Re
 | `reviews.deleted_at` | timestamp | soft delete — data tetap ada untuk audit |
 | `place_facilities.status` | available / unavailable / unknown | "belum diketahui" ≠ "tidak tersedia" |
 | `reviews.photo_path` | string / NULL | path berkas foto di `storage/app/public` |
+| `reviews.visit_time` | pagi / siang / sore / malam / NULL | pilihan Spinner waktu kunjungan |
+| `reviews.would_return` | 1 / 0 / NULL | CheckBox "akan datang lagi" |
 
 ---
 
