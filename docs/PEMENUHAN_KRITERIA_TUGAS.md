@@ -11,7 +11,7 @@
 
 | Kriteria | Status | Bukti (file / layar) |
 |---|---|---|
-| **Intent & Activity** | ✅ Terpenuhi | 9 Activity + 13 pemakaian `Intent` eksplisit (lihat §2) |
+| **Intent & Activity** | ✅ Terpenuhi | 9 Activity + 18 pemakaian `Intent` eksplisit (lihat §2) |
 | **Form dengan Text Input** | ✅ | Login (email), Register (nama/email), Review (komentar, kelebihan, kekurangan) |
 | **Form dengan Password Input** | ✅ | Login & Register (`android:inputType="textPassword"`) |
 | **Form dengan Selection** | ✅ | **Spinner "Waktu kunjungan"** (review), ChipGroup pilihan fasilitas & urutan (filter), RatingBar 1–5 |

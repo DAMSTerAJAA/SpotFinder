@@ -29,6 +29,9 @@ Dokumen ini ditulis untuk **membaca proyek dari nol sampai paham**: apa yang dib
 
 > Untuk presentasi (tanpa fokus kode): **`docs/ARSITEKTUR_APLIKASI.md`** — arsitektur, peta file,
 > 7 alur kerja, keputusan teknis, keterbatasan & rencana, serta skenario demo 8–10 menit.
+> Untuk persiapan maju presentasi: **`docs/MODUL_PRESENTASI.md`** — script per segmen, urutan demo,
+> narasi AI agent, 42 kemungkinan pertanyaan + jawaban, isi slide, dan kartu contekan.
+> Untuk laporan: **`docs/PEMENUHAN_KRITERIA_TUGAS.md`** — pemetaan kriteria tugas + alasan MySQL.
 
 ---
 
