@@ -36,3 +36,7 @@ desktop.ini
 # --- Arsip lokal ---
 *.zip
 *.7z
+
+# Laporan akhir & materi presentasi — sengaja tidak dipublikasikan di repo
+Final Report/
+docs/MODUL_PRESENTASI.md
